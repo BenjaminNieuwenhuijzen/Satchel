@@ -1,0 +1,26 @@
+# Satchel op één server. Zet er voor gebruik op internet een reverse proxy met
+# HTTPS voor (bijvoorbeeld Caddy of nginx) en vul APP_URL in met het publieke adres.
+services:
+  satchel:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      APP_URL: ${APP_URL:-http://localhost:3000}
+      SMTP_URL: ${SMTP_URL:-}
+      MAIL_FROM: ${MAIL_FROM:-Satchel <no-reply@localhost>}
+      REGISTRATION_OPEN: ${REGISTRATION_OPEN:-1}
+      CONVERT_CONCURRENCY: ${CONVERT_CONCURRENCY:-2}
+      TRUSTED_PROXY_HOPS: ${TRUSTED_PROXY_HOPS:-1}
+    volumes:
+      - satchel-data:/data
+    # De container verwerkt bestanden van gebruikers: geef hem zo min mogelijk rechten.
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 512
+
+volumes:
+  satchel-data:
