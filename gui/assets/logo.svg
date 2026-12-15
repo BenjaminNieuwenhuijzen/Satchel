@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Satchel">
+  <path d="M24 23v-5a8 8 0 0 1 16 0v5" fill="none" stroke="#1E2A32" stroke-width="4" stroke-linecap="round"/>
+  <rect x="8" y="22" width="48" height="34" rx="8" fill="#A85523"/>
+  <path d="M8 30a8 8 0 0 1 8-8h32a8 8 0 0 1 8 8v5c0 6.1-10.7 11-24 11S8 41.1 8 35z" fill="#D08A4E"/>
+  <rect x="28" y="39" width="8" height="12" rx="3" fill="#1E2A32"/>
+  <rect x="30.5" y="44" width="3" height="4" rx="1.5" fill="#F6F1E9"/>
+</svg>

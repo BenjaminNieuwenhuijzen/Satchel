@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Satchel</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <img src="assets/logo.svg" alt="" width="28" height="28">
+    <h1>Satchel</h1>
+  </header>
+
+  <main class="card">
+    <section class="files" id="dropzone" aria-labelledby="files-title">
+      <h2 id="files-title" class="sr-only">Bestanden</h2>
+
+      <div class="empty" id="empty">
+        <svg class="empty-icon" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 32V10m0 0-9 9m9-9 9 9M8 32v4a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4v-4"/>
+        </svg>
+        <p class="empty-title">Sleep bestanden of mappen hierheen</p>
+        <div class="row">
+          <button type="button" class="btn" data-action="pick-files">Bestanden kiezen</button>
+          <button type="button" class="btn btn-quiet" data-action="pick-folder">Map kiezen</button>
+        </div>
+      </div>
+
+      <div class="filled" id="filled" hidden>
+        <div class="files-head">
+          <p id="summary"></p>
+          <button type="button" class="link" id="clear">Alles wissen</button>
+        </div>
+        <ul id="file-list" class="file-list"></ul>
+        <div class="row files-foot">
+          <button type="button" class="btn" data-action="pick-files">Bestanden toevoegen</button>
+          <button type="button" class="btn btn-quiet" data-action="pick-folder">Map toevoegen</button>
+        </div>
+      </div>
+
+      <input type="file" id="pick-files" multiple hidden>
+      <input type="file" id="pick-folder" webkitdirectory hidden>
+    </section>
+
+    <form class="details" id="form" novalidate>
+      <div class="field">
+        <label for="name">Naam</label>
+        <input id="name" name="name" type="text" autocomplete="off" spellcheck="false">
+      </div>
+
+      <div class="field">
+        <label for="recipient">Ontvanger</label>
+        <input id="recipient" name="recipient" type="email" multiple autocomplete="email"
+               placeholder="naam@voorbeeld.nl" aria-describedby="recipient-error">
+        <p class="field-error" id="recipient-error" hidden>Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.nl.</p>
+      </div>
+
+      <div class="field field-grow">
+        <label for="message">Bericht</label>
+        <textarea id="message" name="message" rows="4"></textarea>
+      </div>
+
+      <div class="actions" id="actions">
+        <button type="submit" class="btn btn-primary" id="send">Verzenden</button>
+        <button type="button" class="btn" id="download">Downloaden</button>
+      </div>
+
+      <div class="progress" id="progress" hidden>
+        <progress id="progress-bar" max="1" value="0" aria-label="Voortgang"></progress>
+        <div class="progress-line">
+          <span id="progress-text">Pakket maken…</span>
+          <button type="button" class="link" id="cancel">Annuleren</button>
+        </div>
+      </div>
+
+      <p class="status" id="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <script src="zip.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
